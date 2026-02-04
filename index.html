@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JEZIELLE MUSIC LYRICS TABS AND CHORDS COLLECTION</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom, #0f172a, #1e293b);
+      color: white;
+      height: 100vh;
+      display: flex;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 180px; /* smaller sidebar */
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(10px);
+      padding: 15px;
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+      overflow-y: auto;
+    }
+
+    .sidebar h2 {
+      margin-top: 0;
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      color: #38bdf8;
+    }
+
+    .upload-box {
+      padding: 10px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px dashed rgba(255, 255, 255, 0.2);
+      text-align: center;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+    }
+
+    .upload-box input {
+      margin-top: 5px;
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .doc-item {
+      padding: 10px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: 0.2s;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+    }
+
+    .doc-item:hover {
+      background: rgba(56, 189, 248, 0.2);
+      transform: scale(1.02);
+    }
+
+    .doc-item.active {
+      border: 1px solid #38bdf8;
+      background: rgba(56, 189, 248, 0.25);
+      font-weight: bold;
+    }
+
+    .clear-btn {
+      width: 100%;
+      padding: 8px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: bold;
+      background: #ef4444;
+      color: white;
+      transition: 0.2s;
+    }
+
+    .clear-btn:hover {
+      background: #dc2626;
+      transform: scale(1.03);
+    }
+
+    /* Main content */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 10px;
+    }
+
+    header {
+      text-align: center;
+      padding: 15px;
+      background: rgba(0, 0, 0, 0.3);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.6rem;
+    }
+
+    header p {
+      margin: 5px 0 0;
+      opacity: 0.7;
+      font-size: 0.9rem;
+    }
+
+    .container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px;
+    }
+
+    .scroll-box {
+      width: 100%;
+      max-width: none; /* full width */
+      height: 80vh;    /* taller scroll area */
+      overflow: auto;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 20px;
+      box-shadow: 0px 6px 18px rgba(0, 0, 0, 0.5);
+    }
+
+    .content {
+      font-size: 1.2rem;
+      line-height: 2.2rem;
+      white-space: pre;
+      font-family: Consolas, monospace;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: bold;
+      transition: 0.2s;
+      background: #38bdf8;
+      color: #0f172a;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: #0ea5e9;
+    }
+
+    footer {
+      text-align: center;
+      padding: 6px;
+      font-size: 0.85rem;
+      opacity: 0.6;
+    }
+
+    @media (max-width: 800px) {
+      .sidebar {
+        width: 150px;
+        padding: 8px;
+      }
+
+      .scroll-box {
+        height: 65vh;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>📂 Documents</h2>
+
+    <div class="upload-box">
+      📤 Upload .txt File
+      <input type="file" id="fileInput" accept=".txt" />
+    </div>
+
+    <div id="docList"></div>
+
+    <button class="clear-btn" onclick="clearSavedDocs()">🗑 Clear Saved Documents</button>
+  </div>
+
+  <!-- Main Section -->
+  <div class="main">
+    <header>
+      <h1>🎶 JEZIELLE MUSIC LYRICS TABS AND CHORDS COLLECTION</h1>
+      <p>Select a document on the left to start scrolling</p>
+    </header>
+
+    <div class="container">
+      <div class="scroll-box" id="scrollBox">
+        <div class="content" id="scrollContent"></div>
+      </div>
+
+      <div class="controls">
+        <button onclick="startScroll()">▶ Start</button>
+        <button onclick="pauseScroll()">⏸ Pause</button>
+        <button onclick="resetScroll()">🔄 Reset</button>
+        <button onclick="speedUp()">⚡ Faster</button>
+        <button onclick="slowDown()">🐢 Slower</button>
+      </div>
+    </div>
+
+    <footer>
+      Made with ❤️ | Jezielle and Matt
+    </footer>
+  </div>
+<script>
+    const defaultDocuments = [
+      {
+        title: "Song Lyrics",
+        content:
+`🎵 SONG LYRICS
+
+       Bm7               Bm7/E                C#m7  F#m
+If the world was ending, I'd wanna be next to you
+       Bm7                Bm7/E                 C#m7    F#m
+If the party was over and our time on Earth was through
+          Bm7                 Bm7/E     A  E/G#        F#m   C#m7
+I'd wanna hold you just for a while and die---- with a smile
+       Bm7               E9sus4  N.C.             Amaj7     Dmaj7
+If the world was ending, I'd     wanna be next to you,  ooh ooh`
+      },
+      {
+        title: "Practice Notes",
+        content:
+`📝 PRACTICE NOTES
+
+Warm-up:
+- Scales 5 mins
+- Chords 10 mins
+
+Song Practice:
+- Work on intro timing
+- Focus on clean transitions
+- Practice chorus 3x
+
+Goal:
+Play full song without stopping.`
+      }
+    ];
+
+    let documents = [];
+    let currentDocIndex = 0;
+    let scrollBox = document.getElementById("scrollBox");
+    let scrollContent = document.getElementById("scrollContent");
+    let scrollSpeed = 0.5;
+    let scrolling = null;
+
+    function saveDocuments() {
+      localStorage.setItem("jezielleDocs", JSON.stringify(documents));
+    }
+
+    function loadDocuments() {
+      const saved = localStorage.getItem("jezielleDocs");
+      if (saved) {
+        documents = JSON.parse(saved);
+      } else {
+        documents = defaultDocuments;
+      }
+    }
+
+    // Render sidebar with delete buttons
+    function renderDocList() {
+      const docList = document.getElementById("docList");
+      docList.innerHTML = "";
+
+      documents.forEach((doc, index) => {
+        const div = document.createElement("div");
+        div.className = "doc-item" + (index === currentDocIndex ? " active" : "");
+
+        // Document title
+        const titleSpan = document.createElement("span");
+        titleSpan.textContent = doc.title;
+        titleSpan.style.cursor = "pointer";
+        titleSpan.onclick = () => loadDocument(index);
+
+        // Delete button (❌)
+        const delBtn = document.createElement("span");
+        delBtn.textContent = " ❌";
+        delBtn.style.float = "right";
+        delBtn.style.color = "#ef4444";
+        delBtn.style.cursor = "pointer";
+        delBtn.onclick = (e) => {
+          e.stopPropagation(); // prevent loading document
+          deleteDocument(index);
+        };
+
+        div.appendChild(titleSpan);
+        div.appendChild(delBtn);
+        docList.appendChild(div);
+      });
+    }
+
+    function loadDocument(index) {
+      currentDocIndex = index;
+      scrollContent.textContent = documents[index].content;
+      renderDocList();
+      resetScroll();
+      startScroll();
+    }
+
+    function deleteDocument(index) {
+      if (confirm(`Delete "${documents[index].title}"?`)) {
+        documents.splice(index, 1);
+        if (currentDocIndex >= documents.length) currentDocIndex = documents.length - 1;
+        saveDocuments();
+        renderDocList();
+        if (documents.length > 0) loadDocument(currentDocIndex);
+        else scrollContent.textContent = "";
+      }
+    }
+
+    // Scroll controls
+    function startScroll() {
+      if (scrolling) return;
+      scrolling = setInterval(() => {
+        scrollBox.scrollTop += scrollSpeed;
+        if (scrollBox.scrollTop + scrollBox.clientHeight >= scrollBox.scrollHeight) {
+          pauseScroll();
+        }
+      }, 60);
+    }
+
+    function pauseScroll() {
+      clearInterval(scrolling);
+      scrolling = null;
+    }
+
+    function resetScroll() {
+      pauseScroll();
+      scrollBox.scrollTop = 0;
+    }
+
+    function speedUp() {
+      scrollSpeed += 0.5;
+      if (scrollSpeed > 10) scrollSpeed = 10;
+    }
+
+    function slowDown() {
+      scrollSpeed -= 0.5;
+      if (scrollSpeed < 0.5) scrollSpeed = 0.5;
+    }
+
+    // Upload file
+    document.getElementById("fileInput").addEventListener("change", function(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        documents.push({
+          title: file.name.replace(".txt", ""),
+          content: e.target.result
+        });
+        saveDocuments();
+        renderDocList();
+        loadDocument(documents.length - 1);
+      };
+      reader.readAsText(file);
+    });
+
+    function clearSavedDocs() {
+      if (confirm("Are you sure you want to delete all saved documents?")) {
+        localStorage.removeItem("jezielleDocs");
+        documents = defaultDocuments;
+        currentDocIndex = 0;
+        saveDocuments();
+        renderDocList();
+        loadDocument(0);
+      }
+    }
+
+    // INIT
+    window.onload = () => {
+      loadDocuments();
+      renderDocList();
+      loadDocument(0);
+    };
+</script>
